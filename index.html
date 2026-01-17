@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenali Paru Sehat - Edukasi Kesehatan Anak SD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;500;600;700&family=Comic+Neue:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="loader">
+            <div class="lungs-animation">
+                <i class="bi bi-lungs-fill"></i>
+            </div>
+            <p class="mt-3">Menyiapkan pembelajaran...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header fixed-top">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light py-2">
+                <a class="navbar-brand" href="#beranda">
+                    <div class="d-flex align-items-center">
+                        <div class="logo-icon me-2">
+                            <i class="bi bi-lungs-fill"></i>
+                        </div>
+                        <div>
+                            <h1 class="brand-title">Kenali Paru Sehat</h1>
+                            <p class="brand-subtitle">Edukasi Kesehatan untuk Anak</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#beranda">
+                                <i class="bi bi-house-door"></i> Beranda
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#materi">
+                                <i class="bi bi-book"></i> Materi Edukasi
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#game">
+                                <i class="bi bi-controller"></i> Game Edukasi
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#tips">
+                                <i class="bi bi-lightbulb"></i> Tips Sehat
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#aktivitas">
+                                <i class="bi bi-activity"></i> Aktivitas
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#tentang">
+                                <i class="bi bi-info-circle"></i> Tentang
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Beranda Section -->
+        <section id="beranda" class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="hero-content animate__animated animate__fadeInLeft">
+                            <h2 class="hero-title">Halo, Teman-teman! 👋</h2>
+                            <p class="hero-subtitle">Selamat datang di <span class="highlight">"Kenali Paru Sehat"</span></p>
+                            <p class="hero-text">
+                                Aku <strong>Dokter Quro</strong>, akan menemani kalian belajar tentang paru-paru dengan cara yang seru dan menyenangkan!
+                            </p>
+                            <div class="hero-features">
+                                <div class="feature-item">
+                                    <i class="bi bi-star-fill"></i>
+                                    <span>Materi Edukatif</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-joystick"></i>
+                                    <span>Game Seru</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-award-fill"></i>
+                                    <span>Sertifikat</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="bi bi-robot"></i>
+                                    <span>Asisten AI</span>
+                                </div>
+                            </div>
+                            <a href="#materi" class="btn-hero mt-4" onclick="startLearning()">
+                                <i class="bi bi-arrow-right"></i> Mulai Belajar
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="hero-image animate__animated animate__fadeInRight">
+                            <div class="character-container">
+                                <div class="doctor-container">
+                                    <img src="quro.png" 
+                                         alt="Dokter Quro" 
+                                         class="doctor-img">
+                                    
+                                    <!-- Speech Bubble -->
+                                    <div class="speech-bubble">
+                                        <p>Yuk, jaga paru-paru kita tetap sehat! 💪</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="interactive-buttons-container">
+                                    <div class="interactive-buttons">
+                                        <button class="btn-interactive" onclick="playAnimation('wave')">
+                                            <i class="bi bi-hand-wave"></i> Halo!
+                                        </button>
+                                        <button class="btn-interactive" onclick="playAnimation('jump')">
+                                            <i class="bi bi-arrow-up"></i> Lompat!
+                                        </button>
+                                        <button class="btn-interactive" onclick="playAnimation('dance')">
+                                            <i class="bi bi-music-note-beamed"></i> Menari!
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi Edukasi Section -->
+        <section id="materi" class="materi-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="bi bi-book"></i> Materi Edukasi</h2>
+                    <p>Pelajari tentang paru-paru dan kesehatan pernapasan</p>
+                </div>
+                
+                <div class="row">
+                    <!-- Materi 1 -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="materi-card h-100">
+                            <div class="card-icon">
+                                <i class="bi bi-lungs-fill"></i>
+                            </div>
+                            <h3 class="text-center">Fungsi Paru-Paru</h3>
+                            <p class="card-description text-center">Paru-paru adalah organ penting untuk bernapas. Mereka bekerja seperti balon yang bisa mengembang dan mengempis.</p>
+                            <div class="materi-detail">
+                                <h4><i class="bi bi-check-circle"></i> Fakta Menarik:</h4>
+                                <ul>
+                                    <li>Paru-paru kanan lebih besar dari kiri</li>
+                                    <li>Dalam sehari, kita bernapas 20.000 kali</li>
+                                    <li>Paru-paru mengambang di air</li>
+                                </ul>
+                            </div>
+                            <div class="card-button-container">
+                                <button class="btn-materi" data-bs-toggle="modal" data-bs-target="#modalMateri1">
+                                    <i class="bi bi-eye"></i> Pelajari Lebih Lanjut
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Materi 2 -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="materi-card h-100">
+                            <div class="card-icon">
+                                <i class="bi bi-virus"></i>
+                            </div>
+                            <h3 class="text-center">Bronkopneumonia</h3>
+                            <p class="card-description text-center">Penyakit infeksi paru-paru yang membuat sulit bernapas. Disebabkan oleh bakteri, virus, atau jamur.</p>
+                            <div class="materi-detail">
+                                <h4><i class="bi bi-exclamation-triangle"></i> Gejala:</h4>
+                                <ul>
+                                    <li>Batuk terus-menerus</li>
+                                    <li>Demam tinggi</li>
+                                    <li>Sesak napas</li>
+                                    <li>Nyeri dada</li>
+                                </ul>
+                            </div>
+                            <div class="card-button-container">
+                                <button class="btn-materi" data-bs-toggle="modal" data-bs-target="#modalMateri2">
+                                    <i class="bi bi-eye"></i> Pelajari Lebih Lanjut
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Materi 3 -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="materi-card h-100">
+                            <div class="card-icon">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <h3 class="text-center">Pencegahan</h3>
+                            <p class="card-description text-center">Cara-cara sederhana untuk mencegah penyakit pernapasan dan menjaga paru-paru tetap sehat.</p>
+                            <div class="materi-detail">
+                                <h4><i class="bi bi-shield-plus"></i> Cara Mencegah:</h4>
+                                <ul>
+                                    <li>Cuci tangan teratur</li>
+                                    <li>Pakai masker saat sakit</li>
+                                    <li>Hindari asap rokok</li>
+                                    <li>Vaksinasi rutin</li>
+                                </ul>
+                            </div>
+                            <div class="card-button-container">
+                                <button class="btn-materi" data-bs-toggle="modal" data-bs-target="#modalMateri3">
+                                    <i class="bi bi-eye"></i> Pelajari Lebih Lanjut
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Edukasi Section -->
+        <section id="game" class="game-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="bi bi-controller"></i> Game Edukasi Paru Sehat</h2>
+                    <p>Uji pengetahuanmu dengan game seru dan dapatkan sertifikat!</p>
+                </div>
+                
+                <div class="game-container">
+                    <!-- Game Start Screen -->
+                    <div id="game-start" class="game-screen active">
+                        <div class="game-intro">
+                            <div class="game-icon animate__animated animate__bounce">
+                                <i class="bi bi-joystick"></i>
+                            </div>
+                            <h3>Tantangan Paru Sehat 🎮</h3>
+                            <p class="game-description">
+                                Jawab 7 pertanyaan tentang kesehatan paru-paru dan dapatkan sertifikat!
+                            </p>
+                            
+                            <div class="game-rules">
+                                <h4><i class="bi bi-info-circle"></i> Aturan Main:</h4>
+                                <ul>
+                                    <li>Jawab 7 pertanyaan tentang paru-paru</li>
+                                    <li>Pilih jawaban yang menurutmu benar</li>
+                                    <li>Dapatkan sertifikat setelah selesai!</li>
+                                    <li>Bermain sambil belajar lebih seru!</li>
+                                </ul>
+                            </div>
+                            
+                            <button id="start-btn" class="btn-game-start">
+                                <i class="bi bi-play-circle"></i> Mulai Game
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Game Quiz Screen -->
+                    <div id="game-quiz" class="game-screen">
+                        <div class="game-header">
+                            <div class="game-stats">
+                                <div class="stat-item">
+                                    <i class="bi bi-question-circle"></i>
+                                    <span>Pertanyaan: <span id="current-question">1</span>/7</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="bi bi-clock"></i>
+                                    <span>Waktu: <span id="timer">60</span>s</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="question-box">
+                            <h3 id="question-text">Pertanyaan akan muncul di sini</h3>
+                            <div class="options-grid">
+                                <!-- Options will be filled by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="game-controls">
+                            <button id="hint-btn" class="btn-game-control">
+                                <i class="bi bi-lightbulb"></i> Petunjuk
+                            </button>
+                            <button id="next-btn" class="btn-game-control" disabled>
+                                <i class="bi bi-arrow-right"></i> Lanjut
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Game Result Screen -->
+                    <div id="game-result" class="game-screen">
+                        <div class="result-content">
+                            <div class="result-icon animate__animated animate__tada">
+                                <i class="bi bi-trophy"></i>
+                            </div>
+                            <h3>Selamat! 🎉</h3>
+                            <p class="result-message">Kamu telah menyelesaikan Tantangan Paru Sehat!</p>
+                            
+                            <div class="score-display">
+                                <div class="score-circle">
+                                    <span id="final-score">0</span>
+                                    <small>/7</small>
+                                </div>
+                                <div id="score-message" class="score-message"></div>
+                            </div>
+                            
+                            <div class="result-actions">
+                                <button id="restart-btn" class="btn-result">
+                                    <i class="bi bi-arrow-repeat"></i> Main Lagi
+                                </button>
+                                <button id="certificate-btn" class="btn-result">
+                                    <i class="bi bi-award"></i> Lihat Sertifikat
+                                </button>
+                                <button id="share-btn" class="btn-result">
+                                    <i class="bi bi-share"></i> Bagikan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Sehat Section -->
+        <section id="tips" class="tips-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="bi bi-lightbulb"></i> Tips Paru Sehat</h2>
+                    <p>Kebiasaan baik untuk menjaga kesehatan paru-paru</p>
+                </div>
+                
+                <div class="row">
+                    <!-- Tip 1 -->
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="tip-card h-100">
+                            <div class="tip-icon">
+                                <i class="bi bi-apple"></i>
+                            </div>
+                            <h4 class="text-center">Makan Sehat</h4>
+                            <p class="card-description text-center">Konsumsi buah dan sayur setiap hari. Wortel, brokoli, dan apel sangat baik untuk paru-paru!</p>
+                            <div class="tip-trick">
+                                <strong>Coba:</strong> Buat jus wortel + apel untuk sarapan
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tip 2 -->
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="tip-card h-100">
+                            <div class="tip-icon">
+                                <i class="bi bi-water"></i>
+                            </div>
+                            <h4 class="text-center">Minum Air</h4>
+                            <p class="card-description text-center">Minum 8 gelas air putih setiap hari membantu paru-paru tetap lembab dan sehat.</p>
+                            <div class="tip-trick">
+                                <strong>Tips:</strong> Bawa botol minum ke sekolah
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tip 3 -->
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="tip-card h-100">
+                            <div class="tip-icon">
+                                <i class="bi bi-bicycle"></i>
+                            </div>
+                            <h4 class="text-center">Olahraga</h4>
+                            <p class="card-description text-center">Bersepeda, berlari, atau berenang 30 menit sehari menguatkan paru-paru.</p>
+                            <div class="tip-trick">
+                                <strong>Aktivitas:</strong> Main sepeda sore hari
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tip 4 -->
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="tip-card h-100">
+                            <div class="tip-icon">
+                                <i class="bi bi-wind"></i>
+                            </div>
+                            <h4 class="text-center">Udara Segar</h4>
+                            <p class="card-description text-center">Buka jendela setiap pagi untuk udara segar masuk. Hindari polusi udara.</p>
+                            <div class="tip-trick">
+                                <strong>Lakukan:</strong> Tarik napas dalam di pagi hari
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tip 5 -->
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="tip-card h-100">
+                            <div class="tip-icon">
+                                <i class="bi bi-slash-circle"></i>
+                            </div>
+                            <h4 class="text-center">Jauhi Rokok</h4>
+                            <p class="card-description text-center">Jauh dari asap rokok. Asap rokok sangat berbahaya untuk paru-paru anak.</p>
+                            <div class="tip-trick">
+                                <strong>Ingat:</strong> Katakan "TIDAK" pada rokok
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tip 6 -->
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="tip-card h-100">
+                            <div class="tip-icon">
+                                <i class="bi bi-shield-plus"></i>
+                            </div>
+                            <h4 class="text-center">Pakai Masker</h4>
+                            <p class="card-description text-center">Pakai masker saat sakit atau di tempat ramai untuk melindungi dari kuman.</p>
+                            <div class="tip-trick">
+                                <strong>Siap:</strong> Selalu bawa masker cadangan
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tip 7 -->
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="tip-card h-100">
+                            <div class="tip-icon">
+                                <i class="bi bi-droplet-half"></i>
+                            </div>
+                            <h4 class="text-center">Cuci Tangan</h4>
+                            <p class="card-description text-center">Cuci tangan dengan sabun selama 20 detik untuk hindari penyebaran kuman.</p>
+                            <div class="tip-trick">
+                                <strong>Cara:</strong> Nyanyikan lagu "Happy Birthday" 2x
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tip 8 -->
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="tip-card h-100">
+                            <div class="tip-icon">
+                                <i class="bi bi-moon"></i>
+                            </div>
+                            <h4 class="text-center">Tidur Cukup</h4>
+                            <p class="card-description text-center">Tidur 9-11 jam setiap malam membantu tubuh memperbaiki diri termasuk paru-paru.</p>
+                            <div class="tip-trick">
+                                <strong>Waktu:</strong> Tidur jam 9 malam, bangun jam 6 pagi
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tips-quiz mt-5">
+                    <div class="card tips-card-quiz">
+                        <div class="card-body text-center">
+                            <h4><i class="bi bi-patch-question"></i> Kuis Cepat: Sudahkah kamu melakukan tips ini hari ini?</h4>
+                            <div class="d-flex justify-content-center gap-3 mt-3">
+                                <button class="btn btn-success" onclick="showTipsReward()">Sudah! 😊</button>
+                                <button class="btn btn-warning" onclick="showTipsReminder()">Belum semua 😅</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aktivitas Section -->
+        <section id="aktivitas" class="activity-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="bi bi-activity"></i> Aktivitas Seru</h2>
+                    <p>Kegiatan menyenangkan untuk kesehatan paru-paru</p>
+                </div>
+                
+                <div class="row">
+                    <!-- Aktivitas 1 -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="activity-card h-100">
+                            <div class="activity-image">
+                                <img src="gelembung.png" 
+                                     alt="Anak bermain gelembung" 
+                                     loading="lazy">
+                            </div>
+                            <h4 class="text-center">Tiup Gelembung Sabun</h4>
+                            <p class="card-description text-center">Bermain gelembung sabun melatih paru-paru dan pernapasan dalam.</p>
+                            <div class="activity-instruction">
+                                <h5><i class="bi bi-list-check"></i> Cara Main:</h5>
+                                <ol>
+                                    <li>Siapkan air sabun</li>
+                                    <li>Taruh napas dalam</li>
+                                    <li>Tiuplah perlahan</li>
+                                    <li>Lihat gelembungnya terbang!</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Aktivitas 2 -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="activity-card h-100">
+                            <div class="activity-image">
+                                <img src="lilin.png" 
+                                     alt="Anak meniup lilin" 
+                                     loading="lazy">
+                            </div>
+                            <h4 class="text-center">Latihan Meniup</h4>
+                            <p class="card-description text-center">Meniup lilin atau kertas ringan melatih kekuatan paru-paru.</p>
+                            <div class="activity-instruction">
+                                <h5><i class="bi bi-list-check"></i> Cara Main:</h5>
+                                <ol>
+                                    <li>Nyalakan lilin (dengan orang tua)</li>
+                                    <li>Jaga jarak 30 cm</li>
+                                    <li>Tarik napas dalam</li>
+                                    <li>Tiuplah pelan-pelan</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Aktivitas 3 -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="activity-card h-100">
+                            <div class="activity-image">
+                                <img src="nyayi.png" 
+                                     alt="Anak bernyanyi" 
+                                     loading="lazy">
+                            </div>
+                            <h4 class="text-center">Bernyanyi dengan Keras</h4>
+                            <p class="card-description text-center">Bernyanyi lagu favorit dengan suara keras melatih pernapasan.</p>
+                            <div class="activity-instruction">
+                                <h5><i class="bi bi-list-check"></i> Cara Main:</h5>
+                                <ol>
+                                    <li>Pilih lagu favorit</li>
+                                    <li>Ambil napas dalam</li>
+                                    <li>Bernyanyilah dengan riang!</li>
+                                    <li>Ulangi 3 kali sehari</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tentang Section -->
+        <section id="tentang" class="about-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="bi bi-info-circle"></i> Tentang Kami</h2>
+                    <p>Kenali lebih dekat dengan Dokter Quro dan teman-teman</p>
+                </div>
+                
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="about-content">
+                            <h3>Halo, aku Dokter Quro! 👨‍⚕️</h3>
+                            
+                            <div class="about-description">
+                                <p><strong>Aku bukan dokter biasa lho!</strong> Aku adalah dokter imut yang punya misi spesial: membuat semua anak Indonesia paham dan cinta menjaga kesehatan paru-paru mereka.</p>
+                                
+                                <p>📚 <strong>Pendidikan Kerenku:</strong> Lulusan terbaik dari Universitas Paru Sehat dengan spesialisasi "Edukasi Kesehatan Anak yang Seru dan Menyenangkan"</p>
+                                
+                                <p>🎯 <strong>Keahlian Spesial:</strong></p>
+                                <ul>
+                                    <li>Mengubah pelajaran kesehatan menjadi petualangan seru</li>
+                                    <li>Bercerita tentang tubuh manusia dengan bahasa anak-anak</li>
+                                    <li>Menemani anak-anak belajar sambil tertawa dan bermain</li>
+                                    <li>Membuat semua anak jadi "Dokter Cilik" untuk dirinya sendiri</li>
+                                </ul>
+                                
+                                <p>🌟 <strong>Filosofiku:</strong> "Setiap napas adalah hadiah, jadi mari jaga paru-paru kita dengan baik!"</p>
+                            </div>
+                            
+                            <div class="about-features">
+                                <div class="feature">
+                                    <i class="bi bi-heart-pulse"></i>
+                                    <div>
+                                        <h5>Misi Kami</h5>
+                                        <p>Membuat pendidikan kesehatan menyenangkan untuk anak-anak</p>
+                                    </div>
+                                </div>
+                                <div class="feature">
+                                    <i class="bi bi-people"></i>
+                                    <div>
+                                        <h5>Untuk Siapa?</h5>
+                                        <p>Anak-anak usia 6-12 tahun dan keluarga</p>
+                                    </div>
+                                </div>
+                                <div class="feature">
+                                    <i class="bi bi-bullseye"></i>
+                                    <div>
+                                        <h5>Tujuan</h5>
+                                        <p>Meningkatkan kesadaran kesehatan pernapasan sejak dini</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6">
+                        <div class="about-team">
+                            <h4 class="text-center mb-4">Tim Dokter Quro</h4>
+                            <div class="row">
+                                <div class="col-4 text-center">
+                                    <div class="team-member" onclick="openWhatsApp('Dokter Quro', '085646090009')">
+                                        <div class="member-avatar">
+                                            <i class="bi bi-person-badge"></i>
+                                        </div>
+                                        <h6>Dokter Quro</h6>
+                                        <small>Pakar Paru</small>
+                                        <div class="badge bg-success mt-1">Chat via WhatsApp</div>
+                                    </div>
+                                </div>
+                                <div class="col-4 text-center">
+                                    <div class="team-member" onclick="openWhatsApp('Perawat Lulu', '082141146181')">
+                                        <div class="member-avatar">
+                                            <i class="bi bi-person-hearts"></i>
+                                        </div>
+                                        <h6>Perawat Lulu</h6>
+                                        <small>Ahli Perawatan</small>
+                                        <div class="badge bg-success mt-1">Chat via WhatsApp</div>
+                                    </div>
+                                </div>
+                                <div class="col-4 text-center">
+                                    <div class="team-member" onclick="chatWithAI()">
+                                        <div class="member-avatar">
+                                            <i class="bi bi-robot"></i>
+                                        </div>
+                                        <h6>Robot Bibo</h6>
+                                        <small>Asisten AI</small>
+                                        <div class="badge bg-info mt-1">Tanya AI</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="team-quote mt-4">
+                                <div class="card border-primary">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-chat-quote fs-3 text-primary mb-2"></i>
+                                        <p class="mb-0 fst-italic">"Bersama kita bisa membuat setiap anak menjadi pahlawan untuk kesehatan paru-paru mereka sendiri!"</p>
+                                        <p class="mt-2 text-primary fw-bold">- Dokter Quro</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <i class="bi bi-lungs-fill"></i>
+                        </div>
+                        <h4>Kenali Paru Sehat</h4>
+                        <p>Platform edukasi kesehatan paru-paru untuk anak Indonesia.</p>
+                        <p class="small">© <span id="current-year">2024</span> Kenali Paru Sehat</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="footer-links">
+                        <h5>Menu Cepat</h5>
+                        <ul>
+                            <li><a href="#beranda"><i class="bi bi-chevron-right"></i> Beranda</a></li>
+                            <li><a href="#materi"><i class="bi bi-chevron-right"></i> Materi Edukasi</a></li>
+                            <li><a href="#game"><i class="bi bi-chevron-right"></i> Game Edukasi</a></li>
+                            <li><a href="#tips"><i class="bi bi-chevron-right"></i> Tips Sehat</a></li>
+                            <li><a href="#aktivitas"><i class="bi bi-chevron-right"></i> Aktivitas</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="footer-contact">
+                        <h5>Hubungi Kami</h5>
+                        <div class="contact-item">
+                            <i class="bi bi-envelope"></i>
+                            <span>24390100009@dinamika.ac.id</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="bi bi-telephone"></i>
+                            <span>Konsultasi: 0813-5725-4645</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="bi bi-telephone"></i>
+                            <span>Perawatan: 0812-3456-7890</span>
+                        </div>
+                        <div class="social-media mt-4">
+                            <h6 class="text-white mb-3">Ikuti Kami di:</h6>
+                            <div class="d-flex flex-wrap gap-3">
+                                <a href="https://www.facebook.com/humas.stikomsurabaya" 
+                                   target="_blank" 
+                                   class="social-icon" 
+                                   title="Facebook"
+                                   onclick="trackSocialClick('facebook')">
+                                    <i class="bi bi-facebook"></i>
+                                </a>
+                                <a href="https://www.instagram.com/universitasdinamika" 
+                                   target="_blank" 
+                                   class="social-icon" 
+                                   title="Instagram"
+                                   onclick="trackSocialClick('instagram')">
+                                    <i class="bi bi-instagram"></i>
+                                </a>
+                                <a href="https://www.youtube.com/@universitas_dinamika" 
+                                   target="_blank" 
+                                   class="social-icon" 
+                                   title="YouTube"
+                                   onclick="trackSocialClick('youtube')">
+                                    <i class="bi bi-youtube"></i>
+                                </a>
+                                <a href="https://www.tiktok.com/@dinamikastikom" 
+                                   target="_blank" 
+                                   class="social-icon" 
+                                   title="TikTok"
+                                   onclick="trackSocialClick('tiktok')">
+                                    <i class="bi bi-tiktok"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="footer-divider">
+            
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="mb-0">Dibuat dengan <i class="bi bi-heart-fill text-danger"></i> untuk anak Indonesia</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <p class="mb-0">Kesehatan Paru-Paru, Masa Depan Cerah!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tombol Download APK Bulat - WARNA ORANGE -->
+        <button id="download-apk" class="download-apk-btn" title="Download APK Kenali Paru Sehat">
+            <i class="bi bi-download"></i>
+        </button>
+    </footer>
+
+    <!-- Modals for Material Details -->
+    <div class="modal fade" id="modalMateri1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-lungs-fill"></i> Fungsi Paru-Paru</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="paru.png" 
+                                 class="img-fluid rounded" 
+                                 alt="Ilustrasi Paru-paru"
+                                 loading="lazy">
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Fakta Menarik Paru-Paru:</h6>
+                            <ul>
+                                <li>Paru-paru kanan memiliki 3 lobus, kiri 2 lobus</li>
+                                <li>Permukaan paru-paru jika dibentangkan seluas lapangan tenis</li>
+                                <li>Bayi baru lahir memiliki paru-paru berwarna merah muda</li>
+                                <li>Paru-paru adalah satu-satunya organ yang mengambang di air</li>
+                            </ul>
+                            <div class="alert alert-info mt-3">
+                                <i class="bi bi-lightbulb"></i>
+                                <strong>Tips:</strong> Latihan pernapasan dalam setiap pagi membantu menjaga kesehatan paru-paru
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="modalMateri2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-virus"></i> Bronkopneumonia</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Apa itu Bronkopneumonia?</h6>
+                    <p>Bronkopneumonia adalah infeksi pada saluran pernapasan yang menyebabkan peradangan pada bronkus dan alveoli (kantong udara kecil di paru-paru).</p>
+                    
+                    <h6>Penyebab:</h6>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6><i class="bi bi-bug text-danger"></i> Bakteri</h6>
+                                    <p class="small">Penyebab paling umum, seperti Streptococcus pneumoniae</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6><i class="bi bi-virus text-warning"></i> Virus</h6>
+                                    <p class="small">Seperti virus influenza atau RSV</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h6>Kapan harus ke dokter?</h6>
+                    <ul>
+                        <li>Batuk lebih dari 3 hari</li>
+                        <li>Demam tinggi (39°C+)</li>
+                        <li>Sulit bernapas</li>
+                        <li>Bibir atau kuku membiru</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="modalMateri3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-shield-check"></i> Pencegahan Penyakit Paru</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Cara Mencegah Penyakit Paru:</h6>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6><i class="bi bi-vaccine text-success"></i> Vaksinasi</h6>
+                                    <p>Dapatkan vaksin influenza dan pneumococcal untuk perlindungan ekstra</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6><i class="bi bi-emoji-smile text-primary"></i> Pola Hidup Sehat</h6>
+                                    <p>Makan bergizi, olahraga teratur, dan istirahat cukup</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6><i class="bi bi-house text-warning"></i> Lingkungan Bersih</h6>
+                                    <p>Jaga kebersihan rumah dan hindari debu berlebihan</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6><i class="bi bi-heart text-danger"></i> Cek Kesehatan</h6>
+                                    <p>Periksa kesehatan rutin ke dokter atau puskesmas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
